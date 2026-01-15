@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="feed-layout">
+    <!-- Left Sidebar (same as feed) -->
+    <div class="sidebar">
+        <!-- Copy sidebar from feed.html -->
+        <div class="card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Messages</h5>
+            <a href="{{ url_for('feed') }}" class="btn btn-outline-light w-100 mb-3">← Back to Feed</a>
+        </div>
+    </div>
+
+    <!-- Main Messages -->
+    <div class="main-feed">
+        <div class="card mb-4">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-4">Direct Messages</h4>
+                <div class="row">
+                    <!-- Message List -->
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body p-3">
+                                <h6 class="fw-bold mb-3">Conversations</h6>
+                                <div class="conversation-item p-3 border-bottom mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://via.placeholder.com/48x48/1d9bf0/ffffff?text=A" class="rounded-circle me-3" width="48">
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small mb-1">alice_wonder</div>
+                                            <small class="text-secondary">Hey! Saw your post...</small>
+                                        </div>
+                                        <small class="text-primary">2m</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Window -->
+                    <div class="col-md-8">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white p-3">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/40x40/ffffff/1d9bf0?text=A" class="rounded-circle me-3" width="40">
+                                    <div>
+                                        <h6 class="mb-0">alice_wonder</h6>
+                                        <small>Active 2 mins ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column" style="height: 500px;">
+                                <!-- Messages -->
+                                <div class="message-bubble mb-3">Hey! Loved your mood post 😊</div>
+                                <div class="message-bubble sent mb-3">Thanks! Glad you liked it 🎉</div>
+                                <div class="message-bubble flex-grow-1"></div>
+                            </div>
+                            <div class="card-footer p-3">
+                                <form class="d-flex">
+                                    <input type="text" class="form-control me-2 bg-transparent border-0" placeholder="Type a message...">
+                                    <button class="btn btn-primary">Send</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Sidebar (empty for messages) -->
+    <div></div>
+</div>
+{% endblock %}

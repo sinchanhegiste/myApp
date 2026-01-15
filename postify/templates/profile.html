@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Profile Header -->
+        <div class="col-12">
+            <div class="profile-header position-relative">
+                <div class="p-4 position-absolute bottom-0 start-0">
+                    <img src="https://via.placeholder.com/120x120/1d9bf0/ffffff?text={{ user.username[0]|upper }}" 
+                         class="avatar shadow-lg" alt="Profile">
+                </div>
+            </div>
+            
+            <div class="card border-0 mt-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h2 class="fw-bold mb-1">{{ user.username }}</h2>
+                            <small class="text-secondary">{{ user.posts|length }} posts</small>
+                        </div>
+                        {% if not followed %}
+                        <a href="{{ url_for('follow', username=user.username) }}" class="btn btn-primary px-4">Follow</a>
+                        {% else %}
+                        <a href="{{ url_for('unfollow', username=user.username) }}" class="btn btn-outline-secondary px-4">Following</a>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="stats-grid mb-5">
+                        <div class="stat-item">
+                            <div class="h3 fw-bold">{{ user.followers|length }}</div>
+                            <div class="text-secondary">Followers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="h3 fw-bold">{{ user.followed|length }}</div>
+                            <div class="text-secondary">Following</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Tabs -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="d-flex border-bottom">
+                        <a href="#" class="flex-fill text-center py-3 fw-bold text-primary border-bottom border-3 border-primary">Posts</a>
+                        <a href="#" class="flex-fill text-center py-3">Replies</a>
+                        <a href="#" class="flex-fill text-center py-3">Highlights</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Posts -->
+    <div class="row mt-3">
+        {% for post in posts %}
+        <div class="col-12 mb-4">
+            <div class="card post-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start">
+                        <img src="https://via.placeholder.com/48x48/1d9bf0/ffffff?text={{ user.username[0]|upper }}" 
+                             class="rounded-circle me-3" width="48" height="48">
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center mb-2">
+                                <strong class="me-2">{{ post.author.username }}</strong>
+                                <span class="text-secondary small">{{ post.mood }}</span>
+                                <small class="text-secondary ms-2">{{ post.timestamp.strftime('%H:%M') }}</small>
+                            </div>
+                            <p class="mb-3 fs-5">{{ post.body }}</p>
+                            <div class="d-flex gap-3">
+                                <a href="{{ url_for('like', post_id=post.id) }}" class="btn btn-sm btn-outline-light">❤️ {{ post.likes|length }}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

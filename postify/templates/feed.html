@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="feed-layout">
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+        <div class="card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Your Network</h5>
+            <a href="{{ url_for('feed') }}" class="btn btn-primary w-100 mb-3">🏠 Home</a>
+            <a href="/profile/{{ current_user.username }}" class="btn btn-outline-light w-100 mb-3">👤 Profile</a>
+            <a href="/messages" class="btn btn-outline-light w-100 mb-3">💬 Messages</a>
+        </div>
+        
+        <div class="card p-4">
+            <h6 class="fw-bold mb-3 text-primary">Quick Actions</h6>
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-primary rounded-circle p-2 me-3">📝</div>
+                <span>New Post</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="bg-success rounded-circle p-2 me-3">👥</div>
+                <span>Find Friends</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Feed -->
+    <div class="main-feed">
+        <!-- Post Composer -->
+        <div class="card post-card p-4 mb-4">
+            <div class="d-flex align-items-start">
+                <img src="https://via.placeholder.com/48x48/1d9bf0/ffffff?text={{ current_user.username[0]|upper }}" 
+                     class="rounded-circle me-3" width="48" height="48">
+                <div class="flex-grow-1">
+                    <form method="POST" action="{{ url_for('post') }}">
+                        <textarea name="body" class="form-control bg-transparent border-0 p-0 mb-3" 
+                                rows="3" placeholder="What's happening?!" 
+                                style="resize: none; font-size: 20px; color: #fff;" required></textarea>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <select name="mood" class="mood-selector form-select" style="width: auto;">
+                                <option value="😀">😀 Happy</option>
+                                <option value="😢">😢 Sad</option>
+                                <option value="😡">😡 Angry</option>
+                                <option value="🎉">🎉 Party</option>
+                                <option value="😴">😴 Sleepy</option>
+                                <option value="❤️">❤️ Love</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary px-4 py-2 fs-6">Post</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ 'success' if category == 'success' else 'danger' if category == 'error' else 'info' }} alert-dismissible fade show mb-4">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Posts -->
+        {% for post in posts %}
+        <div class="card post-card mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-start">
+                    <img src="https://via.placeholder.com/48x48/1d9bf0/ffffff?text={{ post.author.username[0]|upper }}" 
+                         class="rounded-circle me-3" width="48" height="48">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center mb-2">
+                            <strong class="me-2 h6 mb-0">{{ post.author.username }}</strong>
+                            <span class="badge bg-dark text-warning fs-6 px-2 py-1 me-2">{{ post.mood }}</span>
+                            <small class="text-secondary">{{ post.timestamp.strftime('%H:%M • %d %b') }}</small>
+                        </div>
+                        <p class="mb-3 fs-5 lh-lg">{{ post.body }}</p>
+                        <div class="d-flex gap-3">
+                            <!-- ✅ FIXED: Safe like count (0 if error) -->
+                            <a href="{{ url_for('like', post_id=post.id) }}" class="btn btn-sm btn-outline-light">
+                                ❤️ {{ post.like_count if post.like_count is defined else 0 }}
+                            </a>
+                            <a href="#" class="btn btn-sm btn-outline-light">💬 Reply</a>
+                            <a href="#" class="btn btn-sm btn-outline-light">🔄 Repost</a>
+                            <a href="#" class="btn btn-sm btn-outline-light">📤 Share</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center py-5 opacity-75">
+            <div class="mb-4">
+                <div class="display-1 text-primary mb-3">✨</div>
+                <h3>Welcome to Postify!</h3>
+            </div>
+            <p class="lead text-secondary mb-4">Share your first mood post above 👆</p>
+            <div class="col-md-6 mx-auto">
+                <img src="https://via.placeholder.com/300x200/1d9bf0/15202b?text=Post+Your+Mood" 
+                     class="img-fluid rounded-3 shadow" alt="Welcome">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Right Sidebar - Trends -->
+    <div class="sidebar">
+        <div class="trends-card p-3 mb-4">
+            <h6 class="fw-bold mb-3 text-white">Trends for you</h6>
+            <div class="trend-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="fw-bold">#PostifyLaunch</div>
+                        <small class="text-secondary">Trending now</small>
+                    </div>
+                    <span class="badge bg-primary">1.2K</span>
+                </div>
+            </div>
+            <div class="trend-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="fw-bold">#MoodPosts</div>
+                        <small class="text-secondary">Postify • Viral</small>
+                    </div>
+                    <span class="badge bg-primary">892</span>
+                </div>
+            </div>
+            <div class="trend-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="fw-bold">#FirstPost</div>
+                        <small class="text-secondary">New</small>
+                    </div>
+                    <span class="badge bg-primary">456</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4">
+            <h6 class="fw-bold mb-4 text-white">Who to follow</h6>
+            <div class="d-flex align-items-center mb-3 p-2 rounded hover-effect">
+                <img src="https://via.placeholder.com/40x40/1d9bf0/ffffff?text=P" class="rounded-circle me-3" width="40">
+                <div class="flex-grow-1">
+                    <div class="fw-bold small text-white">postify_official</div>
+                    <small class="text-secondary">Official Account • 10K followers</small>
+                </div>
+                <button class="btn btn-outline-primary btn-sm ms-auto">Follow</button>
+            </div>
+            <div class="d-flex align-items-center p-2 rounded hover-effect">
+                <img src="https://via.placeholder.com/40x40/4ecdc4/ffffff?text=M" class="rounded-circle me-3" width="40">
+                <div class="flex-grow-1">
+                    <div class="fw-bold small text-white">mood_master</div>
+                    <small class="text-secondary">Mood expert • 2.3K followers</small>
+                </div>
+                <button class="btn btn-outline-primary btn-sm ms-auto">Follow</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hover-effect:hover {
+    background: rgba(29, 155, 240, 0.1);
+}
+.main-feed textarea::placeholder {
+    color: #71767b !important;
+}
+.main-feed textarea {
+    color: #fff !important;
+}
+</style>
+{% endblock %}
